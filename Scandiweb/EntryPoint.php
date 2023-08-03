@@ -27,9 +27,12 @@ class EntryPoint
 
             $controller = $this->website->getController($controllerName);
 
+            if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+                $this->handleXHR($controller, $action, $route);
+            }
+
             if (is_callable([$controller, $action])) {
                 $page = $controller->$action(...$route);
-
                 $title = $page['title'];
                 $output = $this->loadTemplate($page['template'], $page['variables'] ?? []);
             } else {
@@ -65,5 +68,18 @@ class EntryPoint
         include __DIR__ . '/../templates/' . $templateFileName;
 
         return ob_get_clean();
+    }
+
+    private function handleXHR($controller, $action, $route)
+    {
+        if (!is_callable([$controller, $action])) {
+            http_response_code(400);
+            exit;
+        }
+        $output = $controller->$action(...$route);
+        if ($_SERVER["CONTENT_TYPE"] == 'text/html') {
+            echo $this->loadTemplate($output);
+        }
+        exit;
     }
 }
