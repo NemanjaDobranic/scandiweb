@@ -1,6 +1,7 @@
 <h1>Product List</h1>
 <input form="productsForm" type="submit" value="Apply">
 <button type="button" onclick="checkAllProducts()">Mass Delete Action</button>
+<a href="/product/new">New Product</a>
 <hr>
 
 <form id="productsForm" action="/product/delete" method="post">
