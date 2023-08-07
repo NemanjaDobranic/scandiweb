@@ -3,16 +3,12 @@ function checkAllProducts() {
   nodeList.forEach((node) => (node.checked = true));
 }
 
-window.onload = () => {
-  switchType();
-};
-
 async function switchType() {
   const attributeId = document.getElementsByTagName("select")[0].value;
   if (!attributeId) {
     return;
   }
-  
+
   const data = await fetch("/attribute/template/" + attributeId, {
     headers: {
       credentials: "same-origin",
@@ -32,5 +28,23 @@ async function switchType() {
 
   attrDiv.setAttribute("id", "attribute");
   attrDiv.innerHTML = html;
+
   form.appendChild(attrDiv);
+}
+
+function populateAttributes(attributes, validationErrors) {
+  const attrDiv = document.getElementById("attribute");
+  if (!attrDiv) return;
+  const inputs = attrDiv.getElementsByTagName("input");
+
+  let i = 0;
+  for (let input of inputs) {
+    input.value = attributes[i];
+    validationErrors[i] &&
+      input.insertAdjacentHTML(
+        "afterend",
+        `<span>${validationErrors[i]}</span>`
+      );
+    i++;
+  }
 }
