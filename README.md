@@ -5,9 +5,23 @@ A product management web app written in **plain PHP and MySQL**, with no framewo
 ## Features
 
 - **Product list.** All products with SKU, name, price and a type-specific detail.
-- **Add product.** A form with validation. Each product type has its own attribute: size in MB, weight in kg, or dimensions.
+- **Add product.** A form with validation. Each product type has its own attribute: size in MB for DVDs, weight in kg for books, dimensions in cm for furniture.
 - **Dynamic form.** Changing the product type loads the matching fields from the server without reloading the page.
 - **Mass delete.** Select several products with checkboxes and delete them in one action.
+
+## Screenshots
+
+### Product list with mass delete
+
+![Product list with mass delete](./screenshots/mass-delete.png)
+
+### Add product
+
+![Add product](./screenshots/add-product.png)
+
+### Form validation
+
+![Form validation](./screenshots/validation.png)
 
 ## How it is built
 
